@@ -1,0 +1,244 @@
+html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(245, 235, 224, 1) 0%,      /* Krem sangat muda, seperti buih susu */
+        rgba(223, 207, 190, 1) 25%,     /* Krem muda (parchment) */
+        rgba(201, 179, 157, 1) 50%,     /* Coklat susu / latte */
+        rgba(179, 153, 130, 1) 75%,     /* Coklat karamel muda */
+        rgba(160, 129, 104, 1) 100%     /* Coklat medium lembut */
+    );
+    background-attachment: fixed; /* Membuat gradien tetap saat di-scroll */
+
+    color: #4a3b30; /* Warna teks default lebih gelap agar kontras dengan latar terang */
+    line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+        background: linear-gradient(135deg, #641B9F 50%, #4A0072 100%); /* Ungu lebih dalam ke Ungu sangat dalam */
+        color: #FFFFFF;
+        padding: 30px 0; /* Padding sedikit ditambah */
+        text-align: center;
+        border-bottom-left-radius: 20px; /* Radius lebih besar */
+        border-bottom-right-radius: 20px;
+        margin-bottom: 40px; /* Jarak lebih besar */
+        box-shadow: 0 5px 20px rgba(123, 31, 162, 0.45); /* Glow ungu lebih intens */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        h2 { /* Modified existing h2 rule */
+            color: #D1C4E9; /* Ungu Lavender muda untuk judul bagian agar kontras di atas .content-section */
+            border-bottom: 2px solid #9575CD; /* Ungu Lavender yang lebih dalam */
+            padding-bottom: 12px;
+            margin-top: 0; /* Hapus margin atas default karena .content-section sudah punya margin */
+            margin-bottom: 25px; /* Jarak ke konten di bawahnya */
+            font-size: 2.2em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            /* Added for collapsibility */
+            cursor: pointer;
+            position: relative; /* For positioning the ::after pseudo-element */
+            padding-right: 40px; /* Make space for the arrow icon */
+        }
+
+.content-section h2::after {
+            content: '\25BC'; /* ALWAYS Down-pointing triangle */
+            font-family: sans-serif;
+            color: #D1C4E9;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg); /* Initial state: not rotated */
+            font-size: 0.7em;
+            transition: transform 0.3s ease-in-out; /* Ensure this matches or complements content transition */
+        }
+
+        .content-section h2.collapsed::after {
+            content: '\25B6';
+            transform: translateY(-50%) rotate(-90deg);
+        }
+.collapsible-content {
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+    max-height: 6000px;
+}
+
+.collapsible-content.hidden {
+    max-height: 0;
+}
+
+        h3 { /* Maintained your dark theme H3 */
+        color: #E1BEE7; /* Ungu pink muda */
+        margin-top: 30px;
+        font-size: 1.6em; /* Sedikit lebih besar */
+        border-bottom: 1px dashed rgba(225, 190, 231, 0.5); /* Garis putus-putus halus */
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+        }
+         h4 {
+        color: #F3E5F5; /* Ungu sangat muda / hampir putih */
+        margin-top: 25px;
+        font-size: 1.3em;
+        }
+
+
+        .content-section {
+        background: linear-gradient(
+            145deg,
+            rgba(93, 64, 55, 0.92) 0%,
+            rgba(74, 50, 40, 0.95) 100%
+        );
+        color: #F5F5F5;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        margin-bottom: 40px;
+        border: 1px solid rgba(223, 207, 190, 0.1);
+        }
+
+        .content-section ul { /* From dark theme styling for lists */
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .content-section ul ul {
+            padding-left: 25px;
+            list-style-type: circle;
+        }
+
+        .content-section li { /* From dark theme styling */
+        margin-bottom: 14px;
+        font-size: 1.05em;
+        padding-left: 10px; /* Sedikit indentasi untuk item list */
+        border-left: 3px solid rgba(186, 104, 200, 0.5); /* Aksen garis ungu di kiri item list */
+        }
+         .content-section li .criterion-item, .content-section li .subcriterion-item, .content-section li .alternative-item {
+            display: block;
+            margin-bottom: 6px;
+        }
+        .content-section li .criterion-label, .content-section li .subcriterion-label, .content-section li .alternative-label {
+            font-weight: 600;
+            color: #E1BEE7;
+        }
+        .content-section li .description {
+            font-size: 0.95em;
+            color: #E0E0E0;
+            padding-left: 10px;
+        }
+
+        .content-section p { /* From dark theme styling */
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            color: #F5F5F5; /* Ensure paragraph text is light */
+        }
+
+        #ahpGraphContainer { /* From dark theme - this is good */
+        border-radius: 18px; /* Radius disesuaikan */
+        /* Gradien Coklat Sangat Gelap untuk Graph Container */
+        background: linear-gradient(
+            135deg,
+            rgba(50, 35, 25, 0.95) 0%, /* Coklat pekat transparan (#322319 base) */
+            rgba(30, 18, 12, 0.98) 100%  /* Coklat paling gelap transparan (#1E120C base) */
+        );
+        padding: 25px; /* Padding disesuaikan */
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 5px 15px rgba(0,0,0,0.2); /* Inner dan outer shadow */
+        border: 1px solid rgba(117, 117, 117, 0.2); /* Border abu-abu gelap halus */
+        }
+        #ahpGraph {
+        width: 100%;
+        border-radius: 10px;
+        }
+
+
+        .code-like { /* From dark theme */
+        font-family: 'Consolas', 'Monaco', 'Courier New', monospace; /* Font lebih modern untuk kode */
+        background-color: rgba(30, 18, 12, 0.7); /* Latar kode lebih gelap dan transparan */
+        padding: 5px 8px;
+        border-radius: 6px;
+        color: #FFCC80; /* Teks kode warna amber muda */
+        font-size: 0.9em;
+        border: 1px solid rgba(255, 204, 128, 0.3); /* Border amber transparan */
+        }
+
+    strong, .emphasis {
+        color: #E040FB; /* Ungu terang menyala untuk penekanan kuat */
+        font-weight: 600;
+    }
+    .alternative-label strong, .criterion-label strong, .subcriterion-label strong { /* Jika ada strong di dalam label */
+        color: inherit; /* Biarkan mewarisi warna label */
+    }
+    a {
+        color: #FFB74D; /* Amber sebagai warna link default */
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+    a:hover {
+        color: #FFA726; /* Amber lebih terang saat hover */
+        text-decoration: none; /* Hapus underline, biarkan color change saja */
+        text-shadow: 0 0 8px rgba(255, 183, 77, 0.7); /* Efek glow amber */
+    }
+
+        /* Custom scrollbar for a bit more theme consistency - WebKit browsers */
+        ::-webkit-scrollbar {
+            width: 12px; /* Adjusted to match dark theme's scrollbar */
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #5D4037; /* Dark Brown */
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7B1FA2; /* Medium Purple */
+            border-radius: 10px;
+            border: 2px solid #5D4037;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C27B0; /* Brighter Purple */
+        }
+    footer {
+        text-align: center;
+        padding: 30px 0; /* Padding lebih besar */
+        margin-top: 60px; /* Jarak lebih besar */
+        font-size: 0.9em;
+        /* Gradien Footer yang menyatu namun tetap terdefinisi */
+        background: linear-gradient(
+            to top, /* Gradien dari bawah ke atas */
+            rgba(30, 18, 12, 0.95) 0%,  /* Coklat paling gelap, sedikit transparan */
+            rgba(62, 39, 35, 0.85) 100% /* Coklat tua (seperti content-section) transparan */
+        );
+        color: #BDBDBD; /* Teks abu-abu medium */
+        border-top: 3px double rgba(186, 104, 200, 0.4); /* Garis ganda ungu transparan */
+        box-shadow: 0 -5px 20px rgba(0,0,0, 0.25);
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    footer p {
+        margin: 0;
+    }
+    footer a { /* Styling spesifik untuk link di footer jika beda */
+        color: #D1C4E9; /* Ungu lavender muda */
+    }
+    footer a:hover {
+        color: #FFFFFF;
+        text-shadow: 0 0 5px rgba(209, 196, 233, 0.7);
+    }
